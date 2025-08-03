@@ -1,0 +1,22 @@
+// script.js
+function checkPH() {
+  const ph = parseFloat(document.getElementById("phInput").value);
+  const result = document.getElementById("result");
+
+  if (isNaN(ph) || ph < 0 || ph > 14) {
+    result.textContent = "Masukkan nilai pH antara 0 hingga 14.";
+    result.style.color = "red";
+    return;
+  }
+
+  if (ph < 7) {
+    result.textContent = `pH ${ph} adalah Asam.`;
+    result.style.color = "#d00000";
+  } else if (ph === 7) {
+    result.textContent = `pH 7 adalah Netral.`;
+    result.style.color = "#0077b6";
+  } else {
+    result.textContent = `pH ${ph} adalah Basa.`;
+    result.style.color = "#009f4d";
+  }
+}
